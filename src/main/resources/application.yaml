@@ -1,0 +1,21 @@
+server:
+  port: 9999
+spring:
+  application:
+    name: itp-gateway
+
+
+  profiles:
+    active: dev
+  config:
+    import: optional:configserver:http://localhost:8888
+
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
